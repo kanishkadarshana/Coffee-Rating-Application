@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KD TIME | Coffee Lovers Café</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- PREMIUM SPLASH SCREEN -->
+<div id="splash-screen">
+    <div class="splash-stars">✦ ✧ ⋆ ✦ ✧</div>
+    <p class="splash-welcome">WELCOME TO YOUR HAPPY PLACE</p>
+    <h1 class="splash-logo">KD TIME</h1>
+    <p class="splash-tagline">COFFEE • DREAMS • GOOD VIBES</p>
+
+    <div class="splash-photo-frame">
+        <img
+            src="{{ url_for('static', filename='images/WhatsApp Image 2026-12-12 at 1.44.13 PM.jpeg') }}"
+            alt="KD TIME welcome">
+    </div>
+
+    <h2 id="splash-quote">"Coffee first, adulting later!" ☕</h2>
+    <p class="splash-loading">✦ BREWING YOUR HAPPINESS ✦</p>
+    <p id="splash-countdown">☕ You'll enter KD TIME in 15 seconds...</p>
+    <button id="skip-intro" style="display:none;">Skip Intro →</button>
+</div>
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#home" class="logo">☕ KD TIME</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#daily-thought">Daily Thought 💌</a>
+        <a href="#menu">Menu</a>
+        <a href="#menu">Vote ❤️</a>
+        <a href="#games">Games</a>
+        <a href="#leaderboard">Leaderboard</a>
+    </nav>
+
+    <button id="theme-toggle">🌙</button>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="floating-beans">☕　🫘　☕　🫘</div>
+
+    <div class="hero-content">
+        <span class="tagline">WELCOME TO YOUR HAPPY PLACE ✨</span>
+
+        <h1>Life Happens,<br><span>Coffee Helps!</span></h1>
+
+        <p>Good coffee. Great vibes. Happy hearts.</p>
+
+        <div class="hero-buttons">
+            <a href="#menu" class="main-btn">Explore Coffee ☕</a>
+            <a href="#menu" class="second-btn">Vote Your Favourite ❤️</a>
+        </div>
+    </div>
+
+    <div class="coffee-mascot">
+        <div class="steam">〰️ 〰️ 〰️</div>
+        <div class="mascot-cup">☕</div>
+        <h3>Hey Coffee Lover!</h3>
+        <p>What's brewing today?</p>
+    </div>
+</section>
+
+
+<!-- MOVING BANNER -->
+<div class="marquee">
+    <div>
+        ☕ BUT FIRST, COFFEE! ✨
+        ❤️ YOUR DAILY DOSE OF HAPPINESS!
+        🍩 GOOD VIBES ONLY!
+        ☕ BUT FIRST, COFFEE! ✨
+    </div>
+</div>
+
+
+<!-- DAILY THOUGHT -->
+<section class="daily-thought-section" id="daily-thought">
+    <div class="thought-heading">
+        <span>💌 A LITTLE SURPRISE FOR YOU</span>
+        <h2>✨ Your Thought of the Day ✨</h2>
+        <p>Pick your lucky number and unlock a special message!</p>
+    </div>
+
+    <div class="thought-card">
+        <div class="thought-decoration">☕ 💖 ☁️</div>
+
+        <h3>Choose Your Lucky Number!</h3>
+        <p>One number. One thought. One beautiful day.</p>
+
+        <div class="thought-numbers" id="thought-numbers">
+            <button class="thought-number" data-number="1">1</button>
+            <button class="thought-number" data-number="2">2</button>
+            <button class="thought-number" data-number="3">3</button>
+            <button class="thought-number" data-number="4">4</button>
+            <button class="thought-number" data-number="5">5</button>
+            <button class="thought-number" data-number="6">6</button>
+            <button class="thought-number" data-number="7">7</button>
+            <button class="thought-number" data-number="8">8</button>
+        </div>
+
+        <div id="daily-thought-result" class="daily-thought-result">
+            🌸 Your beautiful thought is waiting...
+        </div>
+
+        <p class="thought-note">
+            💕 You can choose only ONE number per day!
+        </p>
+    </div>
+</section>
+
+
+<!-- TODAY'S SPECIAL -->
+<section class="special-section">
+    <h2>🌟 Today's Special</h2>
+
+    <div class="special-card">
+        <div class="special-image">🥤</div>
+
+        <div>
+            <h3>Dreamy Iced Mocha</h3>
+            <p>A little chocolate, a little coffee, and lots of happiness!</p>
+            <span class="price">₹149</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- MENU -->
+<section class="section" id="menu">
+    <h2>☕ Explore Our Coffee World</h2>
+    <p class="section-subtitle">Every cup has a little happiness!</p>
+
+    <div id="coffee-list" class="coffee-grid">
+        <p>Loading delicious coffees...</p>
+    </div>
+</section>
+
+
+<!-- COFFEE PERSONALITY -->
+<section class="section personality-section" id="personality">
+    <h2>💖 What's Your Coffee Personality?</h2>
+    <p>Choose your vibe and discover your coffee soulmate!</p>
+
+    <div class="option-grid">
+        <button class="option-btn" data-personality="Cappuccino">🥰 Sweet & Cute</button>
+        <button class="option-btn" data-personality="Espresso">⚡ Bold & Energetic</button>
+        <button class="option-btn" data-personality="Mocha">🍫 Chocolate Lover</button>
+        <button class="option-btn" data-personality="Cold Coffee">🧊 Cool & Chill</button>
+    </div>
+
+    <div id="personality-result" class="personality-result">
+        <div class="personality-emoji">☕💖</div>
+        <h3>Your coffee soulmate is waiting!</h3>
+        <p>Choose your vibe above to discover your coffee personality.</p>
+    </div>
+
+    <button id="share-personality" class="main-btn" style="display:none;">
+        Share My Personality 💌
+    </button>
+</section>
+
+
+<!-- MOOD DETECTOR -->
+<section class="section">
+    <h2>🌈 What's Your Mood Today?</h2>
+
+    <div class="option-grid">
+        <button class="option-btn" data-mood="Sleepy">😴 Sleepy</button>
+        <button class="option-btn" data-mood="Happy">🥳 Happy</button>
+        <button class="option-btn" data-mood="Sad">🥺 Sad</button>
+        <button class="option-btn" data-mood="Energetic">⚡ Energetic</button>
+        <button class="option-btn" data-mood="Relaxed">🌸 Relaxed</button>
+    </div>
+
+    <div id="mood-result" class="result-box">
+        Let us find your mood-matching coffee!
+    </div>
+</section>
+
+
+<!-- COFFEE BATTLE -->
+<section class="section battle-section">
+    <h2>⚔️ Coffee Battle!</h2>
+    <p>Which one deserves the crown?</p>
+
+    <div class="battle-grid">
+        <button class="battle-btn" data-battle="Iced Latte">🧊 Iced Latte</button>
+        <span class="vs">VS</span>
+        <button class="battle-btn" data-battle="Cold Coffee">🥤 Cold Coffee</button>
+    </div>
+
+    <div id="battle-result" class="result-box">
+        Let the battle begin!
+    </div>
+</section>
+
+
+<!-- CUSTOMIZE COFFEE -->
+<section class="section customize-section">
+    <h2>🎨 Build Your Own Coffee!</h2>
+    <p>Be the coffee artist. Create your dream drink!</p>
+
+    <div class="builder-card">
+        <label>Choose Milk</label>
+        <select id="milk">
+            <option value="Regular">Regular Milk</option>
+            <option value="Almond">Almond Milk</option>
+            <option value="Oat">Oat Milk</option>
+            <option value="No Milk">No Milk</option>
+        </select>
+
+        <label>Sugar Level</label>
+        <select id="sugar">
+            <option value="Normal">Normal</option>
+            <option value="Less">Less Sugar</option>
+            <option value="Extra">Extra Sugar</option>
+            <option value="No Sugar">No Sugar</option>
+        </select>
+
+        <label>Your Topping</label>
+        <select id="topping">
+            <option value="Chocolate">Chocolate</option>
+            <option value="Whipped Cream">Whipped Cream</option>
+            <option value="Caramel">Caramel</option>
+            <option value="Oreo">Oreo</option>
+        </select>
+
+        <label>Cup Size</label>
+        <select id="size">
+            <option value="Small">Small</option>
+            <option value="Medium">Medium</option>
+            <option value="Large">Large</option>
+        </select>
+
+        <button id="build-drink" class="main-btn">Create My Coffee ✨</button>
+
+        <div id="custom-drink-result" class="result-box">
+            Your special coffee will appear here!
+        </div>
+    </div>
+</section>
+
+
+<!-- SPIN & WIN -->
+<section class="section wheel-section" id="games">
+    <h2>🎡 Spin & Win!</h2>
+    <p>Feeling lucky? Spin the wheel for a surprise!</p>
+
+    <div class="wheel" id="coffee-wheel">☕</div>
+
+    <button id="spin-btn" class="main-btn">SPIN NOW 🎉</button>
+
+    <div id="wheel-result" class="result-box">
+        Your surprise is waiting!
+    </div>
+</section>
+
+
+<!-- NAME YOUR COFFEE -->
+<section class="section name-coffee-section">
+    <h2>💌 Name Your Coffee</h2>
+    <p>Give your favourite drink a personal touch!</p>
+
+    <input type="text" id="coffee-name"
+           placeholder="Enter your coffee name...">
+
+    <button id="name-coffee-btn" class="main-btn">
+        Print My Cup ☕
+    </button>
+
+    <div class="cup-preview">
+        <div class="cup-lid"></div>
+        <div class="coffee-cup">
+            <div class="cup-coffee">
+                <span id="printed-coffee-name">YOUR NAME</span>
+                <small>KD TIME</small>
+            </div>
+        </div>
+    </div>
+
+    <div id="named-cup" class="result-box">
+        ☕ Your personalised cup is waiting!
+    </div>
+</section>
+
+
+<!-- LEADERBOARD -->
+<section class="section leaderboard-section" id="leaderboard">
+    <h2>🏆 Coffee Lovers Leaderboard</h2>
+    <p>Discover the most loved coffees!</p>
+
+    <div id="leaderboard-content">
+        Loading leaderboard...
+    </div>
+</section>
+
+
+
+
+<!-- MINI GAME -->
+<section class="section game-section" id="mini-game">
+    <h2>🎮 Catch The Coffee Beans!</h2>
+    <p>Move your basket and catch as many coffee beans as possible!</p>
+
+    <div class="game-info">
+        <h3>⭐ Score: <span id="game-score">0</span></h3>
+        <h3>❤️ Lives: <span id="game-lives">3</span></h3>
+    </div>
+
+    <button id="start-game" class="main-btn">Start Game 🎯</button>
+
+    <div id="game-area">
+        <div id="coffee-basket">🧺</div>
+    </div>
+
+    <p id="game-message">Press Start Game to play! ☕</p>
+
+    <div class="game-controls">
+        <button id="move-left">⬅️</button>
+        <button id="move-right">➡️</button>
+    </div>
+</section>
+
+
+<!-- COFFEE AESTHETIC GALLERY -->
+<section class="section gallery-section" id="gallery">
+
+    <h2>📸 Coffee Aesthetic Gallery</h2>
+    <p>Little moments. Beautiful coffee.</p>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="Hot coffee">
+            <div class="gallery-caption">
+                <span>☕ Morning Mood</span>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Iced coffee">
+            <div class="gallery-caption">
+                <span>🧋 Chill Vibes</span>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600" alt="Chocolate coffee">
+            <div class="gallery-caption">
+                <span>🍫 Chocolate Love</span>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600" alt="Coffee shop">
+            <div class="gallery-caption">
+                <span>🥐 Café Moments</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+<section class="section reviews-section" id="reviews">
+    <h2>⭐ Coffee Lovers Reviews</h2>
+    <p>Share your experience with our coffee community!</p>
+
+    <div class="review-form">
+        <input type="text" id="review-name" placeholder="Your Name">
+
+        <label for="review-rating">Your Rating</label>
+        <select id="review-rating">
+            <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+            <option value="4">⭐⭐⭐⭐ - Very Good</option>
+            <option value="3">⭐⭐⭐ - Good</option>
+            <option value="2">⭐⭐ - Average</option>
+            <option value="1">⭐ - Needs Improvement</option>
+        </select>
+
+        <textarea id="review-message"
+            placeholder="Write your coffee experience..."></textarea>
+
+        <button id="submit-review" class="main-btn">
+            Submit Review ❤️
+        </button>
+
+        <p id="review-status"></p>
+    </div>
+
+    <div id="reviews-list">
+        <p>Loading reviews...</p>
+    </div>
+</section>
+
+
+<!-- REWARDS -->
+<section class="section rewards-section">
+    <h2>🎁 Coffee Lover Rewards</h2>
+    <p>Collect your virtual coffee stamps!</p>
+
+    <div class="stamp-card" id="stamp-card">
+        <span>☕</span>
+        <span>☕</span>
+        <span>☕</span>
+        <span>☕</span>
+        <span>☕</span>
+    </div>
+
+    <button id="collect-stamp" class="main-btn">Collect Stamp ⭐</button>
+
+    <div id="reward-result" class="result-box">
+        Your coffee journey starts here!
+    </div>
+</section>
+
+
+
+<!-- VIRTUAL CAFE -->
+<section class="section cafe-section" id="virtual-cafe">
+
+    <h2>🏡 Explore Our Virtual Café</h2>
+    <p>Choose your favourite corner and enjoy the café vibes!</p>
+
+    <div class="cafe-grid">
+
+        <button class="cafe-room-btn" data-room="Cozy Corner">
+            🛋️ Cozy Corner
+        </button>
+
+        <button class="cafe-room-btn" data-room="Coffee Counter">
+            ☕ Coffee Counter
+        </button>
+
+        <button class="cafe-room-btn" data-room="Garden Area">
+            🌳 Garden Area
+        </button>
+
+        <button class="cafe-room-btn" data-room="Dessert Table">
+            🍰 Dessert Table
+        </button>
+
+    </div>
+
+    <div id="room-result" class="result-box">
+        <div class="room-emoji">☕</div>
+        <h3>Welcome to KD TIME!</h3>
+        <p>Choose a café corner above to explore.</p>
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section">
+    <h2>❤️ More Than Just Coffee!</h2>
+
+    <p>
+        KD TIME is a colourful little virtual café made for coffee lovers
+        and even people who don't drink coffee!
+        Explore, vote, play, customize and spread happiness.
+    </p>
+
+    <h3>But First, Coffee! ☕</h3>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <h2>☕ KD TIME</h2>
+    <p>Made with ❤️ and a whole lot of coffee!</p>
+    <p>© 2026 KD TIME. All Rights Reserved.</p>
+</footer>
+
+
+<!-- LOAD JAVASCRIPT ONCE, AFTER ALL HTML -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+
